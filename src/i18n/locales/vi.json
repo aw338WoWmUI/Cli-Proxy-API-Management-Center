@@ -633,6 +633,10 @@
     "monthly_limit": "Giới hạn tháng"
   },
   "xai_quota": {
+    "rate_requests": "Số yêu cầu còn lại",
+    "rate_tokens": "Số token còn lại",
+    "rate_observed": "{{model}} · phản hồi gần nhất lúc {{time}}",
+    "weekly_unreported": "Không có dữ liệu",
     "title": "Quota Grok",
     "empty_title": "Không có File xác thực xAI/Grok",
     "empty_desc": "Đăng nhập bằng xAI OAuth để xem quota Grok.",

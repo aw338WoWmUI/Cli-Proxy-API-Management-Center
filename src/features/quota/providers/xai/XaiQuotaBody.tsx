@@ -185,6 +185,27 @@ export function XaiQuotaBody({ quota, classes }: QuotaBodyProps<XaiQuotaState>) 
           </span>
         </div>
       )}
+      {billing.rateSnapshot && (
+        <>
+          <div className={classes.quotaMessage}>
+            {t('xai_quota.rate_observed', {
+              model: billing.rateSnapshot.model,
+              time: new Date(billing.rateSnapshot.observedAt).toLocaleString(locale),
+            })}
+          </div>
+          {billing.rateSnapshot.limits.map(({ unit, remaining, limit }) => (
+            <div className={classes.quotaRow} key={unit}>
+              <div className={classes.quotaRowHeader}>
+                <span className={classes.quotaModel}>{t(`xai_quota.rate_${unit}`)}</span>
+                <span className={classes.quotaPercent}>
+                  {remaining.toLocaleString(locale)} / {limit.toLocaleString(locale)}
+                </span>
+              </div>
+              <QuotaMeter percent={(100 * remaining) / limit} classes={classes} />
+            </div>
+          ))}
+        </>
+      )}
       {hasWeeklyData && (
         <div
           className={classes.quotaRow}
@@ -195,7 +216,7 @@ export function XaiQuotaBody({ quota, classes }: QuotaBodyProps<XaiQuotaState>) 
             <div className={classes.quotaMeta}>
               <span className={classes.quotaPercent}>
                 {weeklyRemaining === null
-                  ? t('xai_quota.usage_unavailable')
+                  ? t('xai_quota.weekly_unreported')
                   : formatXaiPercent(weeklyRemaining)}
               </span>
               {weeklyResetDisplay && (

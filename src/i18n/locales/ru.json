@@ -692,6 +692,10 @@
     "reset_hint": "сброс через {{hint}}"
   },
   "xai_quota": {
+    "rate_requests": "Остаток лимита запросов",
+    "rate_tokens": "Остаток лимита токенов",
+    "rate_observed": "{{model}} · последний ответ {{time}}",
+    "weekly_unreported": "Нет данных",
     "title": "Квота Grok",
     "empty_title": "Файлы авторизации xAI/Grok отсутствуют",
     "empty_desc": "Войдите через xAI OAuth, чтобы увидеть квоту Grok.",

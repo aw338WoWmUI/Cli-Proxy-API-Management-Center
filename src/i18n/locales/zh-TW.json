@@ -686,6 +686,10 @@
     "reset_hint": "{{hint}} 後重置"
   },
   "xai_quota": {
+    "rate_requests": "請求限流剩餘",
+    "rate_tokens": "Token 限流剩餘",
+    "rate_observed": "{{model}} · 最近一次回應 {{time}}",
+    "weekly_unreported": "未提供比例",
     "title": "Grok 配額",
     "empty_title": "暫無 xAI/Grok 驗證",
     "empty_desc": "使用 xAI OAuth 登入後即可查看 Grok 配額。",

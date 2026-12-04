@@ -90,13 +90,28 @@ describe('resolveXaiSubscriptionPlan', () => {
 });
 
 describe('XaiQuotaBody unavailable weekly usage', () => {
+  test('renders observed request limits without assigning them to the weekly pool', () => {
+    const quota = quotaFor(weeklyConfig(), monthlyConfig());
+    if (!quota.billing) throw new Error('missing billing');
+    quota.billing.rateSnapshot = {
+      model: 'grok-4.7',
+      observedAt: Date.parse(WEEKLY_PERIOD_END),
+      limits: [{ unit: 'requests', remaining: 7, limit: 21 }],
+    };
+    const markup = render(quota);
+    expect(markup).toContain('Request limit remaining');
+    expect(markup).toContain('7 / 21');
+    expect(markup).toContain('Not reported');
+    expect(markup).toContain('grok-4.7');
+  });
+
   test('reports unavailable instead of a fabricated zero when usagePercent is missing', () => {
     const quota = quotaFor(weeklyConfig(), monthlyConfig());
     expect(quota.billing?.usagePercent).toBeNull();
 
     const markup = render(quota);
 
-    expect(markup).toContain('Usage unavailable from xAI');
+    expect(markup).toContain('Not reported');
     expect(markup).toContain(formatQuotaResetTime(WEEKLY_PERIOD_END));
     expect(markup).not.toContain('Used --');
     expect(markup).not.toContain('Used 0%');
@@ -111,7 +126,7 @@ describe('XaiQuotaBody unavailable weekly usage', () => {
 
     const markup = render(quota);
 
-    expect(markup).toContain('Usage unavailable from xAI');
+    expect(markup).toContain('Not reported');
     expect(markup).not.toContain('Used 0%');
   });
 
@@ -120,7 +135,7 @@ describe('XaiQuotaBody unavailable weekly usage', () => {
 
     expect(markup).toContain('class="quotaPercent">100%</span>');
     expect(markup).not.toContain('Used 0%');
-    expect(markup).not.toContain('Usage unavailable from xAI');
+    expect(markup).not.toContain('Not reported');
   });
 
   test('renders 37% usage as 63% remaining', () => {
@@ -129,7 +144,7 @@ describe('XaiQuotaBody unavailable weekly usage', () => {
     expect(markup).toContain('class="quotaPercent">63%</span>');
     expect(markup).toContain('width:63%');
     expect(markup).not.toContain('Used 37%');
-    expect(markup).not.toContain('Usage unavailable from xAI');
+    expect(markup).not.toContain('Not reported');
   });
 
   test.each([100, 120])('renders exhausted usage %i as 0% remaining', (percent) => {
@@ -151,7 +166,7 @@ describe('XaiQuotaBody unavailable weekly usage', () => {
 
     const markup = render(quota);
     expect(markup).toContain('Monthly credits');
-    expect(markup).toContain('Usage unavailable from xAI');
+    expect(markup).toContain('Not reported');
     expect(markup).toContain(formatQuotaResetTime(WEEKLY_PERIOD_END));
   });
 

@@ -688,6 +688,10 @@
     "reset_hint": "{{hint}} 후 초기화"
   },
   "xai_quota": {
+    "rate_requests": "남은 요청 한도",
+    "rate_tokens": "남은 토큰 한도",
+    "rate_observed": "{{model}} · 마지막 응답 {{time}}",
+    "weekly_unreported": "비율 미제공",
     "title": "Grok 할당량",
     "empty_title": "xAI/Grok 인증 파일 없음",
     "empty_desc": "xAI OAuth로 로그인하여 Grok 할당량을 확인하세요.",

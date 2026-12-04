@@ -4,7 +4,14 @@
  */
 
 import type { TFunction } from 'i18next';
-import type { AuthFileItem, XaiBillingSummary, XaiQuotaState } from '@/types';
+import type {
+  AuthFileItem,
+  PluginQuotaMetric,
+  XaiRateSnapshot,
+  XaiBillingSummary,
+  XaiQuotaState,
+} from '@/types';
+import { apiClient } from '@/services/api/client';
 import { apiCallApi, getApiCallErrorMessage } from '@/services/api';
 import {
   XAI_API_CHAT_URL,
@@ -26,6 +33,7 @@ import {
   isDisabledAuthFile,
   isPaidXaiAuthFile,
   isXaiFile,
+  selectedQuotaPluginId,
 } from '@/utils/quota';
 import { normalizeAuthIndex } from '@/utils/authIndex';
 import type { QuotaProviderData } from '../types';
@@ -235,6 +243,40 @@ const fetchXaiQuota = async (file: AuthFileItem, t: TFunction): Promise<XaiBilli
   }
 };
 
+export function parseRateSnapshot(summary: PluginQuotaMetric[] = []): XaiRateSnapshot | undefined {
+  if (!Array.isArray(summary)) return;
+  const at = summary.find((m) => m?.key === 'rate-observed-at' && m.unit === 'ms');
+  if (
+    !at ||
+    !at.label ||
+    !Number.isSafeInteger(at.value) ||
+    at.value <= 0 ||
+    at.value > 8640000000000000
+  )
+    return;
+  const limits: XaiRateSnapshot['limits'] = [];
+  for (const unit of ['requests', 'tokens'] as const) {
+    const read = (suffix: string) =>
+      summary.find(
+        (m) => m?.key === `rate-${unit}-${suffix}` && m.unit === unit && m.label === at.label
+      )?.value;
+    const limit = read('limit');
+    const remaining = read('remaining');
+    if (
+      typeof limit === 'number' &&
+      Number.isSafeInteger(limit) &&
+      limit > 0 &&
+      typeof remaining === 'number' &&
+      Number.isSafeInteger(remaining) &&
+      remaining >= 0 &&
+      remaining <= limit
+    ) {
+      limits.push({ unit, limit, remaining });
+    }
+  }
+  if (limits.length) return { model: at.label, observedAt: at.value, limits };
+}
+
 export const XAI_CONFIG: QuotaProviderData<XaiQuotaState, XaiBillingSummary> = {
   type: 'xai',
   i18nPrefix: 'xai_quota',
@@ -243,7 +285,19 @@ export const XAI_CONFIG: QuotaProviderData<XaiQuotaState, XaiBillingSummary> = {
   enrichQuota: async (file, summary) => {
     const authIndex = normalizeAuthIndex(file['auth_index'] ?? file.authIndex);
     if (!authIndex) return summary;
-    return withSubscriptionPlan(summary, await requestXaiSubscription(authIndex));
+    const [plan, snapshot] = await Promise.all([
+      requestXaiSubscription(authIndex),
+      selectedQuotaPluginId(file) === 'xai-quota'
+        ? apiClient
+            .post<{ summary?: PluginQuotaMetric[] }>('/plugins/xai-quota/quota', {
+              auth_index: authIndex,
+            })
+            .then((payload) => parseRateSnapshot(payload.summary))
+            .catch(() => undefined)
+        : undefined,
+    ]);
+    const billing = withSubscriptionPlan(summary, plan);
+    return snapshot ? { ...billing, rateSnapshot: snapshot } : billing;
   },
   storeSelector: (state) => state.xaiQuota,
   storeSetter: 'setXaiQuota',

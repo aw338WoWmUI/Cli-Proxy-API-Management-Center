@@ -688,6 +688,10 @@
     "reset_hint": "{{hint}} Sonra Sıfırlanır"
   },
   "xai_quota": {
+    "rate_requests": "Kalan istek limiti",
+    "rate_tokens": "Kalan token limiti",
+    "rate_observed": "{{model}} · son yanıt {{time}}",
+    "weekly_unreported": "Oran bildirilmedi",
     "title": "Grok Kotası",
     "empty_title": "xAI/Grok Kimlik Dosyası Yok",
     "empty_desc": "Grok Kotasını Görmek için xAI OAuth ile Giriş Yap.",

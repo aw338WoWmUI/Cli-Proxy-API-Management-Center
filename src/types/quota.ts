@@ -511,7 +511,14 @@ export interface XaiProductUsageSummary {
   usagePercent: number | null;
 }
 
+export interface XaiRateSnapshot {
+  model: string;
+  observedAt: number;
+  limits: { unit: 'requests' | 'tokens'; remaining: number; limit: number }[];
+}
+
 export interface XaiBillingSummary {
+  rateSnapshot?: XaiRateSnapshot;
   mode: 'billing' | 'paid-health';
   source?: 'cli-chat-proxy' | 'api.x.ai-fallback';
   planType?: 'paid';
