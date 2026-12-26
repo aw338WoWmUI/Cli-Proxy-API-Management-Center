@@ -1,10 +1,10 @@
 /**
- * xAI quota body: unknown usage must not masquerade as a zero.
+ * xAI quota body: omitted proto3 zeros and malformed percents stay distinct.
  *
- * When the weekly endpoint omits creditUsagePercent the summary keeps
- * usagePercent null; the body should say the usage is unavailable and hide
- * the meter rather than render a fabricated "Used 0%". The legacy
- * zero-limit/zero-used monthly row is hidden only while weekly data exists.
+ * A complete weekly window that omits creditUsagePercent is 0% used, matching
+ * the billing encoder dropping default zeros. A present but unusable percent
+ * stays unavailable. The legacy zero-limit/zero-used monthly row is hidden
+ * only while weekly data exists.
  */
 
 import { beforeAll, describe, expect, test } from 'bun:test';
@@ -101,19 +101,19 @@ describe('XaiQuotaBody unavailable weekly usage', () => {
     const markup = render(quota);
     expect(markup).toContain('Request limit remaining');
     expect(markup).toContain('7 / 21');
-    expect(markup).toContain('Not reported');
+    expect(markup).toContain('class="quotaPercent">100%</span>');
     expect(markup).toContain('grok-4.7');
   });
 
-  test('reports unavailable instead of a fabricated zero when usagePercent is missing', () => {
+  test('treats an omitted weekly percent on a complete period as zero usage', () => {
     const quota = quotaFor(weeklyConfig(), monthlyConfig());
-    expect(quota.billing?.usagePercent).toBeNull();
+    expect(quota.billing?.usagePercent).toBe(0);
 
     const markup = render(quota);
 
-    expect(markup).toContain('Not reported');
+    expect(markup).toContain('class="quotaPercent">100%</span>');
     expect(markup).toContain(formatQuotaResetTime(WEEKLY_PERIOD_END));
-    expect(markup).not.toContain('Used --');
+    expect(markup).not.toContain('Not reported');
     expect(markup).not.toContain('Used 0%');
     // Zero-budget zero-used monthly row is hidden while weekly data exists.
     expect(markup).not.toContain('Monthly credits');
@@ -161,12 +161,13 @@ describe('XaiQuotaBody unavailable weekly usage', () => {
     );
 
     expect(quota.billing?.periodType).toBe('weekly');
-    expect(quota.billing?.usagePercent).toBeNull();
+    expect(quota.billing?.usagePercent).toBe(0);
     expect(quota.billing?.usedPercent).toBe((used / 15000) * 100);
 
     const markup = render(quota);
     expect(markup).toContain('Monthly credits');
-    expect(markup).toContain('Not reported');
+    expect(markup).toContain('class="quotaPercent">100%</span>');
+    expect(markup).not.toContain('Not reported');
     expect(markup).toContain(formatQuotaResetTime(WEEKLY_PERIOD_END));
   });
 
