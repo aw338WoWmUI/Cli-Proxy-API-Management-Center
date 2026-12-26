@@ -407,6 +407,36 @@ function resolveXaiPeriodType(period?: XaiBillingPeriod | null): XaiBillingPerio
   return 'unknown';
 }
 
+function resolveXaiCreditUsagePercent(
+  config: XaiBillingConfig,
+  periodType: XaiBillingPeriodType,
+  periodStart: string | undefined,
+  periodEnd: string | undefined,
+  productUsageCount: number
+): number | null {
+  const raw = config.creditUsagePercent ?? config.credit_usage_percent;
+  const normalized = normalizeNumberValue(raw);
+  if (normalized !== null) return normalized;
+  if (raw !== undefined && raw !== null && !(typeof raw === 'string' && raw.trim() === '')) {
+    return null;
+  }
+
+  // proto3 JSON omits default zeros, so a complete weekly/monthly window without
+  // creditUsagePercent or product contributions is 0% used rather than unknown.
+  const startMs = periodStart ? Date.parse(periodStart) : Number.NaN;
+  const endMs = periodEnd ? Date.parse(periodEnd) : Number.NaN;
+  if (
+    productUsageCount === 0 &&
+    (periodType === 'weekly' || periodType === 'monthly') &&
+    Number.isFinite(startMs) &&
+    Number.isFinite(endMs) &&
+    endMs > startMs
+  ) {
+    return 0;
+  }
+  return null;
+}
+
 function normalizeXaiProductUsage(
   productUsage: XaiBillingConfig['productUsage'],
   fallbackPrefix: string
@@ -484,9 +514,6 @@ export function buildXaiBillingSummary(
   const summary = emptyXaiBillingSummary();
   const currentPeriod = config.currentPeriod ?? config.current_period ?? null;
   const periodType = resolveXaiPeriodType(currentPeriod);
-  const creditUsagePercent = normalizeNumberValue(
-    config.creditUsagePercent ?? config.credit_usage_percent
-  );
   const periodStart =
     normalizeStringValue(currentPeriod?.start) ??
     normalizeStringValue(config.billingPeriodStart ?? config.billing_period_start) ??
@@ -498,6 +525,13 @@ export function buildXaiBillingSummary(
   const productUsage = normalizeXaiProductUsage(
     config.productUsage ?? config.product_usage,
     'Product'
+  );
+  const creditUsagePercent = resolveXaiCreditUsagePercent(
+    config,
+    periodType,
+    periodStart,
+    periodEnd,
+    productUsage.length
   );
 
   const monthlyLimitCents = normalizeXaiCentValue(config.monthlyLimit ?? config.monthly_limit);
