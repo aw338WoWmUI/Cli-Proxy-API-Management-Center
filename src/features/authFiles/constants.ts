@@ -12,6 +12,7 @@ import iconGrokDark from '@/assets/icons/grok-dark.svg';
 import iconIflow from '@/assets/icons/iflow.svg';
 import iconKimiDark from '@/assets/icons/kimi-dark.svg';
 import iconKimiLight from '@/assets/icons/kimi-light.svg';
+import iconOpenCodeGo from '@/assets/icons/opencode-go.svg';
 import iconQwen from '@/assets/icons/qwen.svg';
 import iconVertex from '@/assets/icons/vertex.svg';
 import type { AuthFileItem, ResolvedTheme, ThemeColors } from '@/types';
@@ -30,7 +31,17 @@ export type AuthFileModelItem = {
 export type AuthFileIconAsset = string | { light: string; dark: string };
 
 export type QuotaProviderType =
-  'antigravity' | 'claude' | 'copilot' | 'codex' | 'devin' | 'kimi' | 'meta' | 'google-ultra' | 'plugin' | 'xai';
+  | 'antigravity'
+  | 'claude'
+  | 'copilot'
+  | 'codex'
+  | 'devin'
+  | 'kimi'
+  | 'opencode-go'
+  | 'meta'
+  | 'google-ultra'
+  | 'plugin'
+  | 'xai';
 export type AuthFileQuotaFilter = string | null;
 export type OAuthConfigLoadError = 'loading' | 'unsupported' | 'load' | null;
 
@@ -43,6 +54,7 @@ export const QUOTA_PROVIDER_TYPES = new Set<QuotaProviderType>([
   'codex',
   'devin',
   'kimi',
+  'opencode-go',
   'plugin',
   'xai',
 ]);
@@ -59,6 +71,7 @@ export const OAUTH_PROVIDER_PRESETS = [
   'codex',
   'devin',
   'kimi',
+  'opencode-go',
 ];
 
 const OAUTH_PROVIDER_EXCLUDES = new Set(['all', 'unknown', 'empty']);
@@ -79,6 +92,7 @@ export const AUTH_FILE_MANUAL_REFRESH_PROVIDERS = new Set([
   'claude',
   'codex',
   'kimi',
+  'opencode-go',
   'xai',
 ]);
 
@@ -98,6 +112,7 @@ export const AUTH_FILE_ICONS: Record<string, AuthFileIconAsset> = {
   xai: { light: iconGrok, dark: iconGrokDark },
   iflow: iconIflow,
   kimi: { light: iconKimiDark, dark: iconKimiLight },
+  'opencode-go': iconOpenCodeGo,
   qwen: iconQwen,
   vertex: iconVertex,
 };

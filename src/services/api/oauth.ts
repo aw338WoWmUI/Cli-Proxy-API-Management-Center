@@ -18,7 +18,8 @@ export type BuiltInOAuthProvider =
   | 'xai'
   | 'devin'
   | 'meta'
-  | 'copilot';
+  | 'copilot'
+  | 'opencode-go';
 
 export interface OAuthStartResponse {
   url: string;

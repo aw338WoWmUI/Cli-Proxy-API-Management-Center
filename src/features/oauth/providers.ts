@@ -18,6 +18,7 @@ import iconGrok from '@/assets/icons/grok.svg';
 import iconGrokDark from '@/assets/icons/grok-dark.svg';
 import iconDevin from '@/assets/icons/devin.svg';
 import iconDevinDark from '@/assets/icons/devin-dark.svg';
+import iconOpenCodeGo from '@/assets/icons/opencode-go.svg';
 
 export type ThemedIcon = string | { light: string; dark: string };
 
@@ -153,6 +154,15 @@ export const OAUTH_PROVIDERS: BuiltInOAuthProviderCard[] = [
     icon: { light: iconDevin, dark: iconDevinDark },
     flow: 'browser',
     signInNoteKey: 'auth_login.devin_oauth_hint',
+  },
+  {
+    kind: 'builtin',
+    id: 'opencode-go',
+    label: 'OpenCode Go',
+    titleKey: 'auth_login.opencode_go_oauth_title',
+    icon: iconOpenCodeGo,
+    flow: 'device',
+    signInNoteKey: 'auth_login.opencode_go_oauth_hint',
   },
 ];
 

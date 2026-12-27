@@ -442,7 +442,8 @@
     "quota_refresh_single": "Kotayı Yenile",
     "quota_refresh_hint": "Yalnızca Bu Kimlik Bilgisinin Kotasını Yenile",
     "quota_refresh_success": "“{{name}}” için Kota Yenilendi",
-    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}"
+    "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}",
+    "filter_opencode-go": "OpenCode Go"
   },
   "antigravity_subscription": {
     "plan_unknown": "Bilinmiyor",
@@ -1046,7 +1047,17 @@
     "login_proxy_invalid": "Geçersiz proxy URL'si. Bir ana bilgisayarla birlikte http, https, socks5 veya socks5h kullanın (socks5 için port gerekir); yol veya sorgu eklemeyin.",
     "login_proxy_in_use": "Giriş proxy üzerinden yapılıyor",
     "sign_up_prompt": "Henüz Hesap Yok Mu?",
-    "copied": "Kopyalandı"
+    "copied": "Kopyalandı",
+    "opencode_go_oauth_title": "OpenCode Go",
+    "opencode_go_oauth_button": "OpenCode Go oturumu aç",
+    "opencode_go_oauth_hint": "OpenCode Console hesabınızla giriş yapın ve Go aboneliği olan çalışma alanını seçin. Bu akış eski API key değil, Console OAuth kullanır.",
+    "opencode_go_open_link": "Bağlantıyı aç",
+    "opencode_go_copy_link": "Bağlantıyı kopyala",
+    "opencode_go_oauth_status_waiting": "Kimlik doğrulama bekleniyor...",
+    "opencode_go_oauth_status_success": "Kimlik doğrulama başarılı!",
+    "opencode_go_oauth_status_error": "Kimlik doğrulama başarısız:",
+    "opencode_go_oauth_start_error": "OpenCode Go girişi başlatılamadı:",
+    "opencode_go_oauth_polling_error": "Kimlik doğrulama durumu kontrol edilemedi:"
   },
   "stats": {
     "success": "Başarılı",
@@ -2651,5 +2662,31 @@
     "remove_pattern": "{{row}}. regex satırını sil",
     "move_up": "{{row}}. regex satırını yukarı taşı",
     "move_down": "{{row}}. regex satırını aşağı taşı"
+  },
+  "opencode_go_quota": {
+    "title": "OpenCode Go Kotası",
+    "empty_title": "OpenCode Go kimlik dosyası yok",
+    "empty_desc": "Abonelik kullanımını görmek için OpenCode Go oturumu açın.",
+    "stale_request": "Bağlantı veya kimlik bilgisi değişti. Lütfen yeniden deneyin.",
+    "idle": "Kotayı kontrol et",
+    "loading": "Kota yükleniyor...",
+    "load_failed": "Kota yüklenemedi: {{message}}",
+    "missing_auth_index": "Kimlik dosyasında auth_index yok",
+    "empty_data": "Kota verisi yok",
+    "refresh_button": "Kotayı yenile",
+    "fetch_all": "Tümünü getir",
+    "rolling_limit": "5 saatlik limit",
+    "weekly_limit": "Haftalık limit",
+    "monthly_limit": "Aylık limit",
+    "plan_label": "Plan",
+    "plan_go": "Go",
+    "plan_go_plus": "Go Plus",
+    "plan_go_teams": "Go Teams",
+    "use_balance_label": "Limit bitince bakiyeyi kullan",
+    "use_balance_on": "Açık",
+    "use_balance_off": "Kapalı",
+    "balance_label": "Çalışma alanı bakiyesi",
+    "use_balance_console_note": "Bu OpenCode oturumu ayarı okuyabilir, ancak Console bu oturumla değiştirmeyi reddeder. Use balance ayarını Go abonelik sayfasından açın veya kapatın.",
+    "use_balance_console_link": "Go abonelik sayfasını aç"
   }
 }

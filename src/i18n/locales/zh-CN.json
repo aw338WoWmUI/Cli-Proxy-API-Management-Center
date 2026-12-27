@@ -440,7 +440,8 @@
     "quota_refresh_single": "刷新额度",
     "quota_refresh_hint": "仅刷新该认证文件的额度",
     "quota_refresh_success": "已刷新 \"{{name}}\" 的额度",
-    "quota_refresh_failed": "刷新 \"{{name}}\" 的额度失败：{{message}}"
+    "quota_refresh_failed": "刷新 \"{{name}}\" 的额度失败：{{message}}",
+    "filter_opencode-go": "OpenCode Go"
   },
   "antigravity_subscription": {
     "plan_unknown": "未知",
@@ -1039,7 +1040,17 @@
     "login_proxy_invalid": "代理 URL 无效。请使用 http、https、socks5 或 socks5h 并填写主机（socks5 需要端口），不能包含路径或查询参数。",
     "login_proxy_in_use": "本次登录通过代理",
     "sign_up_prompt": "还没有账号？",
-    "copied": "已复制"
+    "copied": "已复制",
+    "opencode_go_oauth_title": "OpenCode Go",
+    "opencode_go_oauth_button": "登录 OpenCode Go",
+    "opencode_go_oauth_hint": "使用 OpenCode Console 账号登录，并选择已开通 Go 订阅的工作区。这里走 Console OAuth，不使用旧版 API key。",
+    "opencode_go_open_link": "打开链接",
+    "opencode_go_copy_link": "复制链接",
+    "opencode_go_oauth_status_waiting": "等待认证中…",
+    "opencode_go_oauth_status_success": "认证成功",
+    "opencode_go_oauth_status_error": "认证失败:",
+    "opencode_go_oauth_start_error": "启动 OpenCode Go 登录失败:",
+    "opencode_go_oauth_polling_error": "检查认证状态失败:"
   },
   "stats": {
     "success": "成功",
@@ -2642,5 +2653,31 @@
     "remove_pattern": "删除第 {{row}} 行正则规则",
     "move_up": "上移第 {{row}} 行正则规则",
     "move_down": "下移第 {{row}} 行正则规则"
+  },
+  "opencode_go_quota": {
+    "title": "OpenCode Go 额度",
+    "empty_title": "暂无 OpenCode Go 认证",
+    "empty_desc": "登录 OpenCode Go 后即可查看订阅用量。",
+    "stale_request": "连接或凭证已变更，请重试。",
+    "idle": "查询额度",
+    "loading": "正在加载额度…",
+    "load_failed": "额度获取失败：{{message}}",
+    "missing_auth_index": "认证文件缺少 auth_index",
+    "empty_data": "暂无额度数据",
+    "refresh_button": "刷新额度",
+    "fetch_all": "全部查询",
+    "rolling_limit": "5 小时限额",
+    "weekly_limit": "每周限额",
+    "monthly_limit": "每月限额",
+    "plan_label": "套餐",
+    "plan_go": "Go",
+    "plan_go_plus": "Go Plus",
+    "plan_go_teams": "Go Teams",
+    "use_balance_label": "额度用尽后使用余额",
+    "use_balance_on": "开启",
+    "use_balance_off": "关闭",
+    "balance_label": "工作区余额",
+    "use_balance_console_note": "当前 OpenCode 登录可以读取这项设置，但 Console 会拒绝用它修改。请到 Go 订阅页开启或关闭「使用余额」。",
+    "use_balance_console_link": "打开 Go 订阅页"
   }
 }

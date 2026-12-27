@@ -12,6 +12,7 @@ import type {
   CodexQuotaState,
   DevinQuotaState,
   KimiQuotaState,
+  OpenCodeGoQuotaState,
   CopilotQuotaState,
   GoogleUltraQuotaState,
   MetaQuotaState,
@@ -36,6 +37,7 @@ interface QuotaStoreState {
   codexCreditOverageOperations: Record<string, CodexCreditOverageOperation>;
   devinQuota: Record<string, DevinQuotaState>;
   kimiQuota: Record<string, KimiQuotaState>;
+  opencodeGoQuota: Record<string, OpenCodeGoQuotaState>;
   copilotQuota: Record<string, CopilotQuotaState>;
   googleUltraQuota: Record<string, GoogleUltraQuotaState>;
   metaQuota: Record<string, MetaQuotaState>;
@@ -52,6 +54,7 @@ interface QuotaStoreState {
   setCodexQuota: (updater: QuotaUpdater<Record<string, CodexQuotaState>>) => void;
   setDevinQuota: (updater: QuotaUpdater<Record<string, DevinQuotaState>>) => void;
   setKimiQuota: (updater: QuotaUpdater<Record<string, KimiQuotaState>>) => void;
+  setOpenCodeGoQuota: (updater: QuotaUpdater<Record<string, OpenCodeGoQuotaState>>) => void;
   setCopilotQuota: (updater: QuotaUpdater<Record<string, CopilotQuotaState>>) => void;
   setGoogleUltraQuota: (updater: QuotaUpdater<Record<string, GoogleUltraQuotaState>>) => void;
   setMetaQuota: (updater: QuotaUpdater<Record<string, MetaQuotaState>>) => void;
@@ -77,6 +80,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
   codexCreditOverageOperations: {},
   devinQuota: {},
   kimiQuota: {},
+  opencodeGoQuota: {},
   copilotQuota: {},
   googleUltraQuota: {},
   metaQuota: {},
@@ -150,6 +154,10 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
     set((state) => ({
       kimiQuota: resolveUpdater(updater, state.kimiQuota),
     })),
+  setOpenCodeGoQuota: (updater) =>
+    set((state) => ({
+      opencodeGoQuota: resolveUpdater(updater, state.opencodeGoQuota),
+    })),
   setCopilotQuota: (updater) =>
     set((state) => ({ copilotQuota: resolveUpdater(updater, state.copilotQuota) })),
   setGoogleUltraQuota: (updater) =>
@@ -189,6 +197,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
           codexQuota: omitNames(state.codexQuota),
           devinQuota: omitNames(state.devinQuota),
           kimiQuota: omitNames(state.kimiQuota),
+          opencodeGoQuota: omitNames(state.opencodeGoQuota),
           copilotQuota: omitNames(state.copilotQuota),
           googleUltraQuota: omitNames(state.googleUltraQuota),
           metaQuota: omitNames(state.metaQuota),
@@ -205,6 +214,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
         codexCreditOverage: {},
         devinQuota: {},
         kimiQuota: {},
+        opencodeGoQuota: {},
         copilotQuota: {},
         googleUltraQuota: {},
         metaQuota: {},

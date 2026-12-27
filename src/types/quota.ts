@@ -463,6 +463,19 @@ export interface KimiQuotaState {
   errorStatus?: number;
 }
 
+export interface OpenCodeGoQuotaState {
+  status: 'idle' | 'loading' | 'success' | 'error';
+  rows: KimiQuotaRow[];
+  planName?: string | null;
+  /** Console `useBalance`. Null when the status endpoint did not return a boolean. */
+  useBalance?: boolean | null;
+  /** Workspace prepaid balance in USD, from Console billing status. */
+  balanceUsd?: number | null;
+  orgId?: string | null;
+  error?: string;
+  errorStatus?: number;
+}
+
 // xAI/Grok API payload types
 export interface XaiBillingCent {
   val?: number | string;

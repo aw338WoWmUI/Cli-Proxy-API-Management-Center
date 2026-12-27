@@ -139,6 +139,7 @@ describe('providerLabel', () => {
     expect(providerLabel('xai', 'Unattributed')).toBe('xAI');
     expect(providerLabel('aistudio', 'Unattributed')).toBe('AI Studio');
     expect(providerLabel('gemini-interactions', 'Unattributed')).toBe('Interactions API');
+    expect(providerLabel('opencode-go', 'Unattributed')).toBe('OpenCode Go');
   });
 
   test('falls back to a capitalised id, and localises unknown', () => {

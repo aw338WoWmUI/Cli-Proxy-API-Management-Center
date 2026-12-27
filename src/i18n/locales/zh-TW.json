@@ -440,7 +440,8 @@
     "quota_refresh_single": "重新整理配額",
     "quota_refresh_hint": "僅重新整理該驗證檔案的配額",
     "quota_refresh_success": "已重新整理「{{name}}」的配額",
-    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}"
+    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}",
+    "filter_opencode-go": "OpenCode Go"
   },
   "antigravity_subscription": {
     "plan_unknown": "未知",
@@ -1039,7 +1040,17 @@
     "sign_up_prompt": "還沒有帳號？",
     "copied": "已複製",
     "login_another_account": "登入另一個帳號",
-    "view_auth_files": "查看驗證檔案"
+    "view_auth_files": "查看驗證檔案",
+    "opencode_go_oauth_title": "OpenCode Go",
+    "opencode_go_oauth_button": "登入 OpenCode Go",
+    "opencode_go_oauth_hint": "使用 OpenCode Console 帳號登入，並選擇已開通 Go 訂閱的工作區。這裡走 Console OAuth，不使用舊版 API key。",
+    "opencode_go_open_link": "開啟連結",
+    "opencode_go_copy_link": "複製連結",
+    "opencode_go_oauth_status_waiting": "等待認證中…",
+    "opencode_go_oauth_status_success": "認證成功",
+    "opencode_go_oauth_status_error": "認證失敗:",
+    "opencode_go_oauth_start_error": "啟動 OpenCode Go 登入失敗:",
+    "opencode_go_oauth_polling_error": "檢查認證狀態失敗:"
   },
   "stats": {
     "success": "成功",
@@ -2642,5 +2653,31 @@
     "remove_pattern": "刪除第 {{row}} 列正規規則",
     "move_up": "上移第 {{row}} 列正規規則",
     "move_down": "下移第 {{row}} 列正規規則"
+  },
+  "opencode_go_quota": {
+    "title": "OpenCode Go 額度",
+    "empty_title": "暫無 OpenCode Go 認證",
+    "empty_desc": "登入 OpenCode Go 後即可查看訂閱用量。",
+    "stale_request": "連線或憑證已變更，請重試。",
+    "idle": "查詢額度",
+    "loading": "正在載入額度…",
+    "load_failed": "額度取得失敗：{{message}}",
+    "missing_auth_index": "認證檔缺少 auth_index",
+    "empty_data": "暫無額度資料",
+    "refresh_button": "重新整理額度",
+    "fetch_all": "全部查詢",
+    "rolling_limit": "5 小時限額",
+    "weekly_limit": "每週限額",
+    "monthly_limit": "每月限額",
+    "plan_label": "套餐",
+    "plan_go": "Go",
+    "plan_go_plus": "Go Plus",
+    "plan_go_teams": "Go Teams",
+    "use_balance_label": "額度用盡後使用餘額",
+    "use_balance_on": "開啟",
+    "use_balance_off": "關閉",
+    "balance_label": "工作區餘額",
+    "use_balance_console_note": "目前的 OpenCode 登入可以讀取這項設定，但 Console 會拒絕用它修改。請到 Go 訂閱頁開啟或關閉「使用餘額」。",
+    "use_balance_console_link": "開啟 Go 訂閱頁"
   }
 }

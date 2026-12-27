@@ -52,6 +52,8 @@ export function AuthFileQuotaSection(props: AuthFileQuotaSectionProps) {
     if (quotaType === 'codex') return state.codexQuota[cacheKey] as QuotaCardState | undefined;
     if (quotaType === 'devin') return state.devinQuota[cacheKey] as QuotaCardState | undefined;
     if (quotaType === 'kimi') return state.kimiQuota[cacheKey] as QuotaCardState | undefined;
+    if (quotaType === 'opencode-go')
+      return state.opencodeGoQuota[cacheKey] as QuotaCardState | undefined;
     if (quotaType === 'copilot') return state.copilotQuota[cacheKey] as QuotaCardState | undefined;
     if (quotaType === 'google-ultra') return state.googleUltraQuota[cacheKey];
     if (quotaType === 'meta') return state.metaQuota[cacheKey] as QuotaCardState | undefined;

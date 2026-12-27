@@ -442,7 +442,8 @@
     "policy_rules_hint": "Các quy tắc tùy chỉnh được ưu tiên theo thứ tự danh sách. Kế thừa hoặc danh sách trống sẽ sử dụng quy tắc kế thừa; điều này không vô hiệu hóa chúng. Mẫu biểu thức chính quy (Regex) dùng cú pháp của Go.",
     "policy_retry_invalid": "Nhập một số nguyên an toàn không âm, hoặc chọn Kế thừa.",
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
-    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống."
+    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
+    "filter_opencode-go": "OpenCode Go"
   },
   "antigravity_subscription": {
     "plan_unknown": "Không rõ",
@@ -991,7 +992,17 @@
     "kimi_ai_oauth_status_success": "Xác thực thành công!",
     "kimi_ai_oauth_status_error": "Xác thực thất bại:",
     "kimi_ai_oauth_start_error": "Không thể bắt đầu đăng nhập Kimi quốc tế:",
-    "kimi_ai_oauth_polling_error": "Không thể kiểm tra trạng thái xác thực:"
+    "kimi_ai_oauth_polling_error": "Không thể kiểm tra trạng thái xác thực:",
+    "opencode_go_oauth_title": "OpenCode Go",
+    "opencode_go_oauth_button": "Đăng nhập OpenCode Go",
+    "opencode_go_oauth_hint": "Đăng nhập bằng tài khoản OpenCode Console và chọn workspace đã có gói Go. Luồng này dùng Console OAuth, không dùng API key cũ.",
+    "opencode_go_open_link": "Mở liên kết",
+    "opencode_go_copy_link": "Sao chép liên kết",
+    "opencode_go_oauth_status_waiting": "Đang chờ xác thực...",
+    "opencode_go_oauth_status_success": "Xác thực thành công!",
+    "opencode_go_oauth_status_error": "Xác thực thất bại:",
+    "opencode_go_oauth_start_error": "Không bắt đầu được đăng nhập OpenCode Go:",
+    "opencode_go_oauth_polling_error": "Không kiểm tra được trạng thái xác thực:"
   },
   "stats": {
     "success": "Thành công",
@@ -2651,5 +2662,31 @@
     "remove_pattern": "Xóa quy tắc regex dòng {{row}}",
     "move_up": "Chuyển quy tắc regex dòng {{row}} lên",
     "move_down": "Chuyển quy tắc regex dòng {{row}} xuống"
+  },
+  "opencode_go_quota": {
+    "title": "Hạn mức OpenCode Go",
+    "empty_title": "Chưa có tệp OpenCode Go",
+    "empty_desc": "Đăng nhập OpenCode Go để xem mức dùng gói.",
+    "stale_request": "Kết nối hoặc thông tin xác thực đã thay đổi. Hãy thử lại.",
+    "idle": "Kiểm tra hạn mức",
+    "loading": "Đang tải hạn mức...",
+    "load_failed": "Không tải được hạn mức: {{message}}",
+    "missing_auth_index": "Tệp xác thực thiếu auth_index",
+    "empty_data": "Không có dữ liệu hạn mức",
+    "refresh_button": "Làm mới hạn mức",
+    "fetch_all": "Tải tất cả",
+    "rolling_limit": "Giới hạn 5 giờ",
+    "weekly_limit": "Giới hạn tuần",
+    "monthly_limit": "Giới hạn tháng",
+    "plan_label": "Gói",
+    "plan_go": "Go",
+    "plan_go_plus": "Go Plus",
+    "plan_go_teams": "Go Teams",
+    "use_balance_label": "Dùng số dư khi hết hạn mức",
+    "use_balance_on": "Bật",
+    "use_balance_off": "Tắt",
+    "balance_label": "Số dư workspace",
+    "use_balance_console_note": "Lần đăng nhập OpenCode này đọc được cài đặt, nhưng Console từ chối thay đổi bằng thông tin đó. Hãy bật hoặc tắt Use balance trên trang gói Go.",
+    "use_balance_console_link": "Mở trang gói Go"
   }
 }

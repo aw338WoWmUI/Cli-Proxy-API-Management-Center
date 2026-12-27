@@ -79,6 +79,7 @@ describe('buildTabCounts', () => {
       codex: 2,
       xai: 1,
       kimi: 1,
+      'opencode-go': 0,
       devin: 0,
       'google-ultra': 0,
       meta: 0,

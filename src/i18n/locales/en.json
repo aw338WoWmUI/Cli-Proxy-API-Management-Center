@@ -442,7 +442,8 @@
     "quota_refresh_single": "Refresh quota",
     "quota_refresh_hint": "Refresh quota only for this credential",
     "quota_refresh_success": "Quota refreshed for \"{{name}}\"",
-    "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}"
+    "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}",
+    "filter_opencode-go": "OpenCode Go"
   },
   "antigravity_subscription": {
     "plan_unknown": "Unknown",
@@ -1046,7 +1047,17 @@
     "login_proxy_invalid": "Invalid proxy URL. Use http, https, socks5 or socks5h with a host (socks5 needs a port), and no path or query.",
     "login_proxy_in_use": "Signing in through proxy",
     "sign_up_prompt": "No account yet?",
-    "copied": "Copied"
+    "copied": "Copied",
+    "opencode_go_oauth_title": "OpenCode Go",
+    "opencode_go_oauth_button": "Sign in to OpenCode Go",
+    "opencode_go_oauth_hint": "Sign in with your OpenCode Console account and choose a workspace that has a Go subscription. This uses Console OAuth, not a legacy API key.",
+    "opencode_go_open_link": "Open Link",
+    "opencode_go_copy_link": "Copy Link",
+    "opencode_go_oauth_status_waiting": "Waiting for authentication...",
+    "opencode_go_oauth_status_success": "Authentication successful!",
+    "opencode_go_oauth_status_error": "Authentication failed:",
+    "opencode_go_oauth_start_error": "Failed to start OpenCode Go login:",
+    "opencode_go_oauth_polling_error": "Failed to check authentication status:"
   },
   "stats": {
     "success": "Success",
@@ -2651,5 +2662,31 @@
     "remove_pattern": "Remove regex row {{row}}",
     "move_up": "Move regex row {{row}} up",
     "move_down": "Move regex row {{row}} down"
+  },
+  "opencode_go_quota": {
+    "title": "OpenCode Go Quota",
+    "empty_title": "No OpenCode Go Auth Files",
+    "empty_desc": "Sign in to OpenCode Go to view subscription usage.",
+    "stale_request": "The connection or credential changed. Please retry.",
+    "idle": "Check quota",
+    "loading": "Loading quota...",
+    "load_failed": "Failed to load quota: {{message}}",
+    "missing_auth_index": "Auth file missing auth_index",
+    "empty_data": "No quota data available",
+    "refresh_button": "Refresh Quota",
+    "fetch_all": "Fetch All",
+    "rolling_limit": "5-hour limit",
+    "weekly_limit": "Weekly limit",
+    "monthly_limit": "Monthly limit",
+    "plan_label": "Plan",
+    "plan_go": "Go",
+    "plan_go_plus": "Go Plus",
+    "plan_go_teams": "Go Teams",
+    "use_balance_label": "Use balance after limits",
+    "use_balance_on": "On",
+    "use_balance_off": "Off",
+    "balance_label": "Workspace balance",
+    "use_balance_console_note": "This OpenCode sign-in can read the setting, but Console rejects changes from it. Turn Use balance on or off on the Go subscription page.",
+    "use_balance_console_link": "Open Go subscription"
   }
 }

@@ -446,7 +446,8 @@
     "quota_refresh_single": "Обновить квоту",
     "quota_refresh_hint": "Обновить квоту только для этих учётных данных",
     "quota_refresh_success": "Квота для \"{{name}}\" обновлена",
-    "quota_refresh_failed": "Не удалось обновить квоту для \"{{name}}\": {{message}}"
+    "quota_refresh_failed": "Не удалось обновить квоту для \"{{name}}\": {{message}}",
+    "filter_opencode-go": "OpenCode Go"
   },
   "antigravity_subscription": {
     "plan_unknown": "Неизвестно",
@@ -1060,7 +1061,17 @@
     "login_proxy_invalid": "Недопустимый URL прокси. Укажите http, https, socks5 или socks5h с хостом (для socks5 нужен порт), без пути и параметров запроса.",
     "login_proxy_in_use": "Вход выполняется через прокси",
     "sign_up_prompt": "Нет аккаунта?",
-    "copied": "Скопировано"
+    "copied": "Скопировано",
+    "opencode_go_oauth_title": "OpenCode Go",
+    "opencode_go_oauth_button": "Войти в OpenCode Go",
+    "opencode_go_oauth_hint": "Войдите через аккаунт OpenCode Console и выберите рабочее пространство с подпиской Go. Используется Console OAuth, а не устаревший API key.",
+    "opencode_go_open_link": "Открыть ссылку",
+    "opencode_go_copy_link": "Скопировать ссылку",
+    "opencode_go_oauth_status_waiting": "Ожидание аутентификации...",
+    "opencode_go_oauth_status_success": "Аутентификация успешна!",
+    "opencode_go_oauth_status_error": "Ошибка аутентификации:",
+    "opencode_go_oauth_start_error": "Не удалось начать вход OpenCode Go:",
+    "opencode_go_oauth_polling_error": "Не удалось проверить статус аутентификации:"
   },
   "stats": {
     "success": "Успех",
@@ -2669,5 +2680,31 @@
     "remove_pattern": "Удалить правило regex {{row}}",
     "move_up": "Переместить правило regex {{row}} вверх",
     "move_down": "Переместить правило regex {{row}} вниз"
+  },
+  "opencode_go_quota": {
+    "title": "Квота OpenCode Go",
+    "empty_title": "Нет файлов OpenCode Go",
+    "empty_desc": "Войдите в OpenCode Go, чтобы увидеть использование подписки.",
+    "stale_request": "Соединение или учётные данные изменились. Повторите попытку.",
+    "idle": "Проверить квоту",
+    "loading": "Загрузка квоты...",
+    "load_failed": "Не удалось загрузить квоту: {{message}}",
+    "missing_auth_index": "В файле нет auth_index",
+    "empty_data": "Нет данных о квоте",
+    "refresh_button": "Обновить квоту",
+    "fetch_all": "Запросить все",
+    "rolling_limit": "Лимит 5 часов",
+    "weekly_limit": "Недельный лимит",
+    "monthly_limit": "Месячный лимит",
+    "plan_label": "Тариф",
+    "plan_go": "Go",
+    "plan_go_plus": "Go Plus",
+    "plan_go_teams": "Go Teams",
+    "use_balance_label": "Использовать баланс после лимита",
+    "use_balance_on": "Вкл.",
+    "use_balance_off": "Выкл.",
+    "balance_label": "Баланс рабочего пространства",
+    "use_balance_console_note": "Этот вход OpenCode может прочитать настройку, но Console отклоняет изменение через него. Включите или выключите Use balance на странице подписки Go.",
+    "use_balance_console_link": "Открыть подписку Go"
   }
 }
